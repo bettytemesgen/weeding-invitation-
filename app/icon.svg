@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="brandBrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C9A24B" />
+      <stop offset="45%" stop-color="#B49A4E" />
+      <stop offset="100%" stop-color="#8F7328" />
+    </linearGradient>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#4A3B12" flood-opacity="0.3" />
+    </filter>
+  </defs>
+
+  <!-- Golden Brown Rounded Squircle (Matches Navbar Brand Logo) -->
+  <rect x="24" y="24" width="464" height="464" rx="130" ry="130" fill="url(#brandBrown)" />
+  <rect x="24" y="24" width="464" height="464" rx="130" ry="130" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="8" />
+
+  <!-- Signature Centered White Heart Emblem -->
+  <path
+    d="M 256,380
+       C 240,364 120,270 120,185
+       C 120,132 162,94 212,94
+       C 238,94 250,108 256,120
+       C 262,108 274,94 300,94
+       C 350,94 392,132 392,185
+       C 392,270 272,364 256,380 Z"
+    fill="#FFFFFF"
+    filter="url(#subtleShadow)"
+  />
+</svg>

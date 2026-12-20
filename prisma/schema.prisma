@@ -1,0 +1,86 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Invitation {
+  id             String   @id @default(cuid())
+  status         String   @default("PENDING_REVIEW") // PENDING_REVIEW, APPROVED, REJECTED
+  templateId     String   @default("royal-gold")     // royal-gold, boho-botanical, modern-minimal, midnight-starry
+  
+  // Couple Info
+  brideName      String
+  groomName      String
+  
+  // Event Details
+  weddingDate    String   // ISO YYYY-MM-DD or readable string
+  weddingTime    String
+  venueName      String
+  venueAddress   String
+  googleMapsUrl  String?
+  
+  // Custom Content
+  heroImageUrl   String?
+  loveStory      String?
+  customMessage  String?
+  dressCode      String?
+  dressCodeColors String? // Comma-separated hex values
+  
+  // Host Contact
+  contactEmail   String
+  contactPhone   String
+  
+  // Card Image Asset
+  cardImageUrl   String?
+  
+  // Payment
+  paymentStatus        String   @default("PENDING_VERIFICATION")
+  paymentAmount        Float    @default(29.00)
+  paymentScreenshotUrl String?
+
+  
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  guests         Guest[]
+  emailLogs      EmailLog[]
+}
+
+model Guest {
+  id             String     @id @default(cuid())
+  invitationId   String
+  invitation     Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  
+  guestCode      String     @unique // e.g., WED-SOPH-1024
+  name           String
+  email          String?
+  phone          String?
+  
+  status         String     @default("ATTENDING") // ATTENDING, DECLINED, PENDING
+  plusOnes       Int        @default(1)
+  mealPreference String?
+  dietaryNotes   String?
+  songRequest    String?
+  message        String?
+  
+  checkedIn      Boolean    @default(false)
+  checkedInAt    DateTime?
+  
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+}
+
+model EmailLog {
+  id             String     @id @default(cuid())
+  invitationId   String
+  invitation     Invitation @relation(fields: [invitationId], references: [id], onDelete: Cascade)
+  
+  recipientEmail String
+  subject        String
+  bodyHtml       String
+  sentAt         DateTime   @default(now())
+}

@@ -1,26 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Allura&family=Cormorant+Infant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
 @import "tailwindcss";
 
+/* -------------------------------------------------------------
+   THE NARCISSUS LETTER LUXURY FONTS
+   ------------------------------------------------------------- */
+.font-italiana {
+  font-family: 'Italiana', 'Cormorant Infant', Georgia, serif !important;
+}
+
+.font-pinyon {
+  font-family: 'Pinyon Script', 'Allura', cursive !important;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif !important;
+}
+
+.font-cormorant-garamond {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif !important;
+}
+
+@theme {
+  --font-sans: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Italiana', 'Cormorant Infant', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+
+  --color-gold-50: #FAF8F5;
+  --color-gold-100: #F4EFE6;
+  --color-gold-500: #B49A4E;
+  --color-gold-600: #9C823B;
+  --color-gold-700: #7A6328;
+
+  --color-teal-50: #FAF8F5;
+  --color-teal-100: #F4EFE6;
+  --color-teal-500: #B49A4E;
+  --color-teal-600: #9C823B;
+  --color-teal-700: #7A6328;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FAF8F5;
+  --foreground: #2D2F28;
+  --teal-brand: #B49A4E;
+  --teal-dark: #9C823B;
+  --teal-light: #F4EFE6;
+  --gold-brand: #B49A4E;
+  --gold-dark: #9C823B;
+  --gold-light: #F4EFE6;
+  --bg-footer-dark: #242620;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FAF8F5;
+  color: #2D2F28;
+  font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+  overflow-x: clip;
 }
+
+/* Typography Utility Classes */
+.font-serif,
+.font-cormorant {
+  font-family: 'Cormorant Infant', Georgia, serif !important;
+}
+
+.font-sans,
+.font-poppins {
+  font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Luxury Dark Background matching YeneSerg footer */
+.bg-luxury-dark {
+  background-color: #431A2A !important;
+}
+
+/* Brand Teal Color Classes */
+.text-teal-brand {
+  color: #00A88F !important;
+}
+
+.bg-teal-brand {
+  background-color: #00A88F !important;
+}
+
+.bg-teal-brand:hover {
+  background-color: #008B76 !important;
+}
+
+.border-teal-brand {
+  border-color: #00A88F !important;
+}
+
+.bg-teal-light {
+  background-color: #E6F7F5 !important;
+}
+
+/* -------------------------------------------------------------
+   MODERN ANIMATIONS & KEYFRAMES SYSTEM
+   ------------------------------------------------------------- */
+
+/* Floating movement for images & cards */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.8deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-0.8deg);
+  }
+}
+
+/* Ambient background orb pulsing */
+@keyframes orbGlow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+/* Button Shimmer Swipe Effect */
+@keyframes shimmerSwipe {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+/* Pulse beacon dot */
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.4);
+  }
+}
+
+/* Fade in up entrance */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility Animation Classes */
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-orb-glow {
+  animation: orbGlow 8s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+/* Interactive Card & Button Polish */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 70%
+  );
+  transform: translateX(-150%);
+  transition: transform 0.6s ease;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmerSwipe 1.2s infinite;
+}
+
+.card-interactive {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-interactive:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(0, 168, 143, 0.15);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+.glass-card-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+::-webkit-scrollbar-thumb {
+  background: #00A88F;
+  border-radius: 4px;
+}
+
+/* -------------------------------------------------------------
+   STANDARD PACKAGE EQUALIZER & BOTANICAL ANIMATIONS
+   ------------------------------------------------------------- */
+@keyframes eqBounce1 {
+  0%, 100% { height: 4px; }
+  50% { height: 22px; }
+}
+@keyframes eqBounce2 {
+  0%, 100% { height: 18px; }
+  50% { height: 6px; }
+}
+@keyframes eqBounce3 {
+  0%, 100% { height: 8px; }
+  50% { height: 26px; }
+}
+@keyframes eqBounce4 {
+  0%, 100% { height: 22px; }
+  50% { height: 10px; }
+}
+@keyframes eqBounce5 {
+  0%, 100% { height: 6px; }
+  50% { height: 19px; }
+}
+
+.animate-eq-1 { animation: eqBounce1 0.75s ease-in-out infinite; }
+.animate-eq-2 { animation: eqBounce2 0.65s ease-in-out infinite; }
+.animate-eq-3 { animation: eqBounce3 0.85s ease-in-out infinite; }
+.animate-eq-4 { animation: eqBounce4 0.6s ease-in-out infinite; }
+.animate-eq-5 { animation: eqBounce5 0.7s ease-in-out infinite; }
+
+@keyframes leafDrift {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) translateX(0px);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-28px) rotate(14deg) translateX(14px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes leafDriftReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) translateX(0px);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-24px) rotate(-16deg) translateX(-12px);
+    opacity: 0.9;
+  }
+}
+
+.animate-leaf-drift {
+  animation: leafDrift 6.5s ease-in-out infinite;
+}
+
+.animate-leaf-drift-reverse {
+  animation: leafDriftReverse 7.5s ease-in-out infinite;
+}
+
+@keyframes spinSlowBotanical {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlowBotanical 30s linear infinite;
+}
+
+@keyframes glowBreatheEmerald {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.25), 0 0 50px rgba(5, 150, 105, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(212, 163, 115, 0.4), 0 0 70px rgba(16, 185, 129, 0.3);
+  }
+}
+
+.animate-glow-emerald {
+  animation: glowBreatheEmerald 4s ease-in-out infinite;
+}
+
+/* -------------------------------------------------------------
+   THE NARCISSUS LETTER ANIMATIONS
+   ------------------------------------------------------------- */
+@keyframes filmstripRoll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-filmstrip {
+  display: flex;
+  width: max-content;
+  animation: filmstripRoll 32s linear infinite;
+}
+
+.animate-filmstrip:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cardLiftOut {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-90px) scale(1.05);
+  }
+  100% {
+    transform: translateY(-180px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-card-lift {
+  animation: cardLiftOut 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Ken Burns Cinematic Pan & Zoom for Background Image */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate(-10px, -8px);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 26s ease-in-out infinite;
+}
+
+/* Floating Floral & Gold Dust Petals */
+@keyframes petalFloat1 {
+  0% {
+    transform: translateY(0px) rotate(0deg) translateX(0px);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-40px) rotate(25deg) translateX(20px);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) translateX(0px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes petalFloat2 {
+  0% {
+    transform: translateY(0px) rotate(0deg) translateX(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(-50px) rotate(-30deg) translateX(-25px);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg) translateX(0px);
+    opacity: 0.3;
+  }
+}
+
+.animate-petal-1 {
+  animation: petalFloat1 9s ease-in-out infinite;
+}
+
+.animate-petal-2 {
+  animation: petalFloat2 11s ease-in-out infinite;
+}
+
+/* Gold Shimmer Sweep */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #B49A4E 0%,
+    #FFF2C2 50%,
+    #B49A4E 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: goldShimmer 4s linear infinite;
+}
+
+
+
